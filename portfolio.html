@@ -4,255 +4,241 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simar Kaur | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
-        /* --- CSS STYLES --- */
-        /* 1. Global Reset */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        :root {
+            --bg-pink: #fdf2f8;
+            --primary-pink: #fce7f3;
+            --accent-purple: #8b5cf6;
+            --dark-purple: #6d28d9;
+            --text-main: #4c1d95;
+            --btn-pink: #ec4899;
         }
 
         body {
-            background-color: #f4f4f9;
-            color: #333;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-pink);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
             line-height: 1.6;
         }
 
-        /* 2. Header / Hero Section */
-        header {
-            background-color: #2c3e50;
-            color: white;
-            text-align: center;
-            padding: 60px 20px;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            font-size: 1.2rem;
-            color: #bdc3c7;
-        }
-
-        /* 3. Navigation Bar */
+        /* Navbar */
         nav {
-            background-color: #34495e;
-            padding: 15px;
-            text-align: center;
-            position: sticky; 
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-            font-size: 1.1rem;
-        }
-
-        nav a:hover {
-            color: #3498db;
-        }
-
-        /* 4. Main Container */
-        .container {
-            max-width: 1000px;
-            margin: auto;
-            padding: 20px;
-        }
-
-        section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
             background: white;
-            padding: 30px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
-        h2 {
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-            color: #2c3e50;
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--btn-pink);
+            letter-spacing: -1px;
         }
 
-        /* 5. Skills Grid */
-        .skills-grid {
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--btn-pink);
+        }
+
+        /* Header Section */
+        header {
+            padding: 60px 10%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            background: #ddd; /* Placeholder color */
+        }
+
+        h1 { font-size: 3rem; margin: 0; color: var(--dark-purple); }
+        .subtitle { font-size: 1.5rem; color: var(--btn-pink); margin-bottom: 20px; }
+        .bio { max-width: 600px; margin-bottom: 30px; }
+
+        /* Skills Section */
+        .skills-container {
             display: flex;
             gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
         }
 
-        .skill-tag {
-            background-color: #ecf0f1;
+        .skill-badge {
+            background: white;
             padding: 10px 20px;
-            border-radius: 5px;
+            border-radius: 30px;
             font-weight: bold;
-            border: 1px solid #bdc3c7;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--primary-pink);
         }
 
-        /* 6. Projects Section */
-        .project {
-            border-left: 4px solid #3498db;
-            padding-left: 15px;
-            margin-bottom: 20px;
-        }
-
-        .project h3 { margin-bottom: 5px; }
-
-        /* 7. Certificates Section */
-        .cert-grid {
+        /* Projects Grid */
+        .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 20px 10%;
         }
 
-        .cert-card {
-            border: 1px solid #ddd;
-            padding: 15px;
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
             text-align: center;
-            border-radius: 5px;
-            transition: transform 0.2s;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
         }
 
-        .cert-card:hover {
-            transform: scale(1.03); /* Slight zoom on hover */
-            border-color: #3498db;
+        .project-card:hover { transform: translateY(-5px); }
+
+        .project-img {
+            width: 100%;
+            height: 150px;
+            background: var(--primary-pink);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            object-fit: cover;
+            overflow: hidden;
+            object-position: center;
+            align-items: center;
+            justify-content: center;
+            display : flex;
         }
 
-        /* 8. Contact Button */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
         .btn {
-            display: inline-block;
-            background-color: #3498db;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
+            padding: 8px 15px;
             border-radius: 5px;
-            margin-top: 10px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: 0.3s;
         }
 
-        .btn:hover { background-color: #2980b9; }
+        .btn-code { background: var(--btn-pink); color: white; }
+        .btn-demo { background: var(--accent-purple); color: white; }
+        .btn:hover { opacity: 0.8; }
 
-        /* 9. Dark Mode Class */
-        .dark-theme {
-            background-color: #2c3e50;
-            color: #ecf0f1;
-        }
-        .dark-theme section {
-            background-color: #34495e;
-            color: #ecf0f1;
-        }
-        .dark-theme h2 { color: #3498db; }
-        .dark-theme .skill-tag { background-color: #2c3e50; border-color: #3498db; }
-        
-        /* Floating Toggle Button */
-        #theme-btn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            padding: 10px 15px;
-            cursor: pointer;
-            border: none;
-            background: #e74c3c;
-            color: white;
-            border-radius: 50%;
-            font-size: 1.2rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.9rem;
+            color: #888;
         }
     </style>
 </head>
 <body>
-     <nav>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#certs">Certificates</a>
-        <a href="#contact">Contact</a>
+
+    <nav>
+        <div class="logo">SK</div>
+        <ul>
+            <li><a href="#">About Me</a></li>
+            <li><a href="#">Skills</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Recommendations</a></li>
+        </ul>
     </nav>
 
-    <button id="theme-btn" onclick="toggleTheme()">🌙</button>
-
     <header>
-        <h1>Simar Kaur</h1>
-        <p>Student & Aspiring Web Developer</p>
+        <img src="simarsquare.jpeg" alt="Simar Kaur" class="profile-pic">
+        <h1>SIMAR KAUR</h1>
+        <div class="subtitle">aspiring web developer</div>
+        
+        <p class="bio">
+            Passionate about creating engaging web experiences. I have earned certifications in 
+            <strong>C Language</strong> and <strong>Python</strong>. I enjoy bringing ideas to 
+            life using HTML, CSS, and JavaScript.
+        </p>
+
+        <h3>My Skills</h3>
+        <div class="skills-container">
+            <div class="skill-badge" style="color: #e34c26;">HTML</div>
+            <div class="skill-badge" style="color: #264de4;">CSS</div>
+            <div class="skill-badge" style="color: #5c6bc0;">C Language</div>
+            <div class="skill-badge" style="color: #3776ab;">Python</div>
+        </div>
     </header>
-
-   
-
-    <div class="container">
-
-        <section id="about">
-            <h2>About Me</h2>
-            <p>Hello! I am Simar Kaur, a passionate student learning the fundamentals of web development. I love building logic with JavaScript and creating clean user interfaces with HTML & CSS.</p>
-        </section>
-
-        <section id="skills">
-            <h2>Technical Skills</h2>
-            <div class="skills-grid">
-                <span class="skill-tag">HTML5</span>
-                <span class="skill-tag">CSS3</span>
-                <span class="skill-tag">JavaScript</span>
-                <span class="skill-tag">C Programming</span>
+<section class="projects-grid">
+        <div class="project-card">
+            <div class="project-img">
+                <img src="portfolio.png" alt="Portfolio Project">
             </div>
-        </section>
-
-        <section id="projects">
-            <h2>My Projects</h2>
-            
-            <div class="project">
-                <h3>Dynamic To-Do List</h3>
-                <p>A JavaScript-powered task manager that allows users to add and delete tasks dynamically.</p>
+            <h3>Single Page Portfolio</h3>
+            <div class="btn-group">
+                <a href="portfolio.html" class="btn btn-code">View Code</a>
+                <a href="portfolio.html" class="btn btn-demo">Live Demo</a>
             </div>
+        </div>
 
-            <div class="project">
-                <h3>Portfolio Website</h3>
-                <p>This personal portfolio website designed to showcase my skills and certificates.</p>
+        <div class="project-card">
+            <div class="project-img">
+                <img src="Screenshot (485).png" alt="Quiz App Project">
             </div>
-        </section>
+            <h3>Simple Card Flip game</h3>
+            <div class="btn-group">
+                <a href="miniproject.html" class="btn btn-code">View Code</a>
+                <a href="miniproject.html" class="btn btn-demo">Live Demo</a>
+            </div>
+        </div>
 
-        <section id="certs">
-            <h2>Certifications</h2>
-            <p style="margin-bottom: 15px;">Here are some of the certifications I have earned:</p>
-            
-            <div class="cert-grid">
-                <div class="cert-card">
-                    <h4><a href="https://coursera.org/share/1fc8bafedc5ba7e8946b5b18b5f77458">C programming</a></h4>
-                    <p>Issued by: [University of Michigan]</p>
-                    <small>2025</small>
-                </div>
+        <div class="project-card">
+            <div class="project-img">
+                <img src="Screenshot (484).png" alt="Product Page Project">
+            </div>
+            <h3>Interactive Calculator</h3>
+            <div class="btn-group">
+                <a href="calc.html" class="btn btn-code">View Code</a>
+                <a href="calc.html" class="btn btn-demo">Live Demo</a>
+            </div>
+        </div>
+    </section>
 
-                
-                
-        </section>
-
-        <section id="contact">
-            <h2>Get in Touch</h2>
-            <p>I am open to learning opportunities and collaborations.</p>
-            <a href="mailto:ksimar232@gmail.com" class="btn">Email Me</a>
-        </section>
-
-    </div>
+    <footer>
+        Designed and Developed by Simar Kaur - 2024
+    </footer>
 
     <script>
-        // JavaScript for Dark Mode Toggle
-        function toggleTheme() {
-            var body = document.body;
-            body.classList.toggle("dark-theme");
-
-            // Change button icon based on mode
-            var btn = document.getElementById("theme-btn");
-            if (body.classList.contains("dark-theme")) {
-                btn.innerText = "☀️";
-            } else {
-                btn.innerText = "🌙";
-            }
-        }
+        // Simple interactivity: Log a message when a button is clicked
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', () => {
+                console.log("Button clicked!");
+            });
+        });
     </script>
-
 </body>
 </html>
